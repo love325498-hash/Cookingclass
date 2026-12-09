@@ -1,4 +1,10 @@
-<style>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小當家老師的教室 | 線上聊天</title>
+  <style>
     body {
       margin: 0;
       padding: 20px;
@@ -8,15 +14,41 @@
       justify-content: center;
       align-items: center;
       min-height: 85vh;
-      /* 預設第一張美食背景，並降低遮罩不透明度讓菜色更明顯 */
-      background-image:
-        linear-gradient(rgba(253, 248, 245, 0.72), rgba(253, 248, 245, 0.78)),
-        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80');
+      background-color: #fdf8f5;
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
       transition: background-image 1.2s ease-in-out;
     }
+
+    /* 同時顯示多道料理的背景照片牆（拼貼模式） */
+    .bg-collage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 8px;
+      padding: 8px;
+      background-color: #fdf8f5;
+    }
+
+    .bg-collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      opacity: 0.45;
+    }
+
+    @media (max-width: 768px) {
+      .bg-collage {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+      }
+    }
+
     main {
       max-width: 640px;
       width: 100%;
@@ -27,6 +59,7 @@
       box-shadow: 0 12px 36px rgba(74, 59, 50, 0.18);
       text-align: center;
     }
+
     h1 {
       font-size: clamp(26px, 5vw, 38px);
       color: #c84b31;
@@ -34,11 +67,13 @@
       margin-bottom: 16px;
       letter-spacing: 1px;
     }
+
     p {
       line-height: 1.8;
       font-size: 17px;
       margin: 12px 0;
     }
+
     .hint {
       display: inline-block;
       margin-top: 20px;
@@ -49,6 +84,7 @@
       border-radius: 50px;
       font-size: 15px;
     }
+
     df-messenger {
       --df-messenger-bot-message: #fff3e0;
       --df-messenger-button-titlebar-color: #c84b31;
@@ -60,6 +96,9 @@
   </style>
 </head>
 <body>
+  <!-- 背景照片牆（若只想用單張輪播，可將此區塊刪除） -->
+  <div class="bg-collage" id="bgCollage"></div>
+
   <main>
     <h1>🍳 小當家老師廚藝教室</h1>
     <p>歡迎來到小當家老師的廚藝教室！<br>無論是食譜詢問、食材替換還是課程報名，隨時都能發問。</p>
@@ -75,20 +114,56 @@
   </df-messenger>
 
   <script>
-    // 多張精選料理照片網址，可自由替換成你自己的菜餚照片
-    const dishImages = [
-      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80', // 豐盛料理拼盤
-      'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1920&q=80', // 清爽健康料理
-      'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1920&q=80', // 炙燒烤肉料理
-      'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1920&q=80'  // 手作烘焙料理
+    // 中式料理、熱炒、點心與麵食背景圖清單（可替換為你的料理照片網址或本地圖片路徑）
+    const chineseDishImages = [
+      {
+        src: 'https://images.unsplash.com/photo-1718942900361-d01a1ee8d077?auto=format&fit=crop&w=1600&q=80',
+        alt: '熱騰騰亞洲麵食與料理'
+      },
+      {
+        src: 'images/stir-fry-1.jpg',
+        alt: '中式家常熱炒料理'
+      },
+      {
+        src: 'images/dim-sum-1.jpg',
+        alt: '手工中式點心與蒸籠料理'
+      },
+      {
+        src: 'images/noodles-1.jpg',
+        alt: '現煮中式麵食料理'
+      },
+      {
+        src: 'images/chinese-dish-1.jpg',
+        alt: '經典中式合菜料理'
+      },
+      {
+        src: 'images/stir-fry-2.jpg',
+        alt: '快炒時蔬與肉類料理'
+      }
     ];
 
+    // 1. 產生背景拼貼照片牆（顯示前 6 張）
+    const collageEl = document.getElementById('bgCollage');
+    if (collageEl) {
+      chineseDishImages.slice(0, 6).forEach((dish) => {
+        const img = document.createElement('img');
+        img.src = dish.src;
+        img.alt = dish.alt;
+        collageEl.appendChild(img);
+      });
+    }
+
+    // 2. 背景自動輪播（若只使用拼貼牆，可將下方輪播區塊註解）
     let currentIndex = 0;
-    setInterval(() => {
-      currentIndex = (currentIndex + 1) % dishImages.length;
+    function updateSlideshowBackground() {
+      const currentDish = chineseDishImages[currentIndex];
       document.body.style.backgroundImage =
-        `linear-gradient(rgba(253, 248, 245, 0.72), rgba(253, 248, 245, 0.78)), url('${dishImages[currentIndex]}')`;
-    }, 5000);
+        `linear-gradient(rgba(253, 248, 245, 0.72), rgba(253, 248, 245, 0.78)), url('${currentDish.src}')`;
+      currentIndex = (currentIndex + 1) % chineseDishImages.length;
+    }
+
+    updateSlideshowBackground();
+    setInterval(updateSlideshowBackground, 5000);
   </script>
 </body>
 </html>
