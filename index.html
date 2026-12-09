@@ -21,7 +21,7 @@
       transition: background-image 1.2s ease-in-out;
     }
 
-    /* 同時顯示多道料理的背景照片牆（拼貼模式） */
+    /* 背景照片牆（拼貼模式） */
     .bg-collage {
       position: fixed;
       inset: 0;
@@ -96,7 +96,6 @@
   </style>
 </head>
 <body>
-  <!-- 背景照片牆（若只想用單張輪播，可將此區塊刪除） -->
   <div class="bg-collage" id="bgCollage"></div>
 
   <main>
@@ -114,52 +113,49 @@
   </df-messenger>
 
   <script>
-    // 中式料理、熱炒、點心與麵食背景圖清單（可替換為你的料理照片網址或本地圖片路徑）
-    const chineseDishImages = [
+    const dishGallery = [
+      {
+        src: 'https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRmaAcvYlRS3N4FzQVyfUgo95FJTPdKkTsCURHD6KdmnTICvVrs0KZVk6mATmrFiuqy7YWhusI3CLy8Znc',
+        alt: '中式熱炒菜餚料理'
+      },
       {
         src: 'https://images.unsplash.com/photo-1718942900361-d01a1ee8d077?auto=format&fit=crop&w=1600&q=80',
         alt: '熱騰騰亞洲麵食與料理'
       },
       {
-        src: 'images/stir-fry-1.jpg',
-        alt: '中式家常熱炒料理'
+        src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80',
+        alt: '豐盛料理餐桌擺盤'
       },
       {
-        src: 'images/dim-sum-1.jpg',
-        alt: '手工中式點心與蒸籠料理'
+        src: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1600&q=80',
+        alt: '新鮮食材與健康料理'
       },
       {
-        src: 'images/noodles-1.jpg',
-        alt: '現煮中式麵食料理'
+        src: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=80',
+        alt: '炙燒料理與餐點'
       },
       {
-        src: 'images/chinese-dish-1.jpg',
-        alt: '經典中式合菜料理'
-      },
-      {
-        src: 'images/stir-fry-2.jpg',
-        alt: '快炒時蔬與肉類料理'
+        src: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1600&q=80',
+        alt: '蔬食與食材拼盤'
       }
     ];
 
-    // 1. 產生背景拼貼照片牆（顯示前 6 張）
     const collageEl = document.getElementById('bgCollage');
     if (collageEl) {
-      chineseDishImages.slice(0, 6).forEach((dish) => {
+      dishGallery.slice(0, 6).forEach((item) => {
         const img = document.createElement('img');
-        img.src = dish.src;
-        img.alt = dish.alt;
+        img.src = item.src;
+        img.alt = item.alt;
         collageEl.appendChild(img);
       });
     }
 
-    // 2. 背景自動輪播（若只使用拼貼牆，可將下方輪播區塊註解）
     let currentIndex = 0;
     function updateSlideshowBackground() {
-      const currentDish = chineseDishImages[currentIndex];
+      const currentItem = dishGallery[currentIndex];
       document.body.style.backgroundImage =
-        `linear-gradient(rgba(253, 248, 245, 0.72), rgba(253, 248, 245, 0.78)), url('${currentDish.src}')`;
-      currentIndex = (currentIndex + 1) % chineseDishImages.length;
+        `linear-gradient(rgba(253, 248, 245, 0.72), rgba(253, 248, 245, 0.78)), url('${currentItem.src}')`;
+      currentIndex = (currentIndex + 1) % dishGallery.length;
     }
 
     updateSlideshowBackground();
