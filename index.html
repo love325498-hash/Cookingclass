@@ -2,27 +2,82 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>小當家老師廚藝教室｜線上聊天</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小當家老師的教室 | 線上聊天</title>
   <style>
-    body { margin: 0; font-family: system-ui, 'Microsoft JhengHei', sans-serif; background: #f6f8fb; color: #253047; }
-    main { max-width: 760px; margin: 12vh auto; padding: 24px; text-align: center; }
-    h1 { font-size: clamp(28px, 5vw, 42px); }
-    p { line-height: 1.8; }
-    .hint { color: #536276; }
-    df-messenger { --df-messenger-bot-message: #e8eefc; --df-messenger-button-titlebar-color: #3569b5; --df-messenger-chat-background-color: #ffffff; --df-messenger-font-color: #253047; --df-messenger-send-icon: #3569b5; --df-messenger-user-message: #d6e7ff; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, 'Microsoft JhengHei', sans-serif;
+      background-color: #fdf8f5; /* 溫暖的米白色背景 */
+      color: #4a3b32; /* 深咖啡色文字，比純黑更柔和 */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 85vh;
+    }
+
+    main {
+      max-width: 640px;
+      width: 100%;
+      background-color: #ffffff;
+      padding: 48px 36px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(74, 59, 50, 0.08);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      color: #c84b31; /* 暖紅橘主標題 */
+      margin-top: 0;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      line-height: 1.8;
+      font-size: 17px;
+      margin: 12px 0;
+    }
+
+    .hint {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #fff3e0;
+      color: #b85d19;
+      font-weight: 500;
+      border-radius: 50px;
+      font-size: 15px;
+    }
+
+    /* Dialogflow 聊天機器人配色（搭配暖橘色系） */
+    df-messenger {
+      --df-messenger-bot-message: #fff3e0;
+      --df-messenger-button-titlebar-color: #c84b31;
+      --df-messenger-chat-background-color: #ffffff;
+      --df-messenger-font-color: #4a3b32;
+      --df-messenger-send-icon: #c84b31;
+      --df-messenger-user-message: #fce4ec;
+    }
   </style>
 </head>
 <body>
+
   <main>
-    <h1>小當家老師廚藝教室</h1>
-    <p>歡迎來到小當家老師廚藝教室！</p>
-    <p class="hint">請點選右下角的聊天圖示，開始與我們的聊天機器人對話。</p>
+    <h1>🍳 小當家老師廚藝教室</h1>
+    <p>歡迎來到小當家老師的廚藝教室！<br>無論是食譜詢問、食材替換還是課程報名，隨時都能發問。</p>
+    <p class="hint">👉 請點選畫面右下角的聊天圖示，開始與我們聊天</p>
   </main>
-<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
-<df-messenger
-  intent="WELCOME"
-  chat-title="小當家老師廚藝教室"
-  agent-id="928765d8-240e-4d2f-8d37-2a52b4dcc5ea"
-  language-code="zh-tw"
-></df-messenger>
+
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+  <df-messenger
+    intent="WELCOME"
+    chat-title="小當家老師廚藝教室"
+    agent-id="928765d8-240e-4d2f-8d37-2a52b4dcc5ea"
+    language-code="zh-tw">
+  </df-messenger>
+
+</body>
+</html>
