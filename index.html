@@ -1,10 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>小當家老師的教室 | 線上聊天</title>
-  <style>
+<style>
     body {
       margin: 0;
       padding: 20px;
@@ -14,28 +8,25 @@
       justify-content: center;
       align-items: center;
       min-height: 85vh;
-
-      /* 背景圖片 + 暖米白色半透明遮罩，確保文字清晰 */
-      background-image: 
-        linear-gradient(rgba(253, 248, 245, 0.82), rgba(253, 248, 245, 0.88)),
+      /* 預設第一張美食背景，並降低遮罩不透明度讓菜色更明顯 */
+      background-image:
+        linear-gradient(rgba(253, 248, 245, 0.72), rgba(253, 248, 245, 0.78)),
         url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
+      transition: background-image 1.2s ease-in-out;
     }
-
     main {
       max-width: 640px;
       width: 100%;
-      /* 卡片改為微透明玻璃質感，讓背景隱約透出 */
-      background-color: rgba(255, 255, 255, 0.94);
+      background-color: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       padding: 48px 36px;
       border-radius: 20px;
-      box-shadow: 0 12px 36px rgba(74, 59, 50, 0.15);
+      box-shadow: 0 12px 36px rgba(74, 59, 50, 0.18);
       text-align: center;
     }
-
     h1 {
       font-size: clamp(26px, 5vw, 38px);
       color: #c84b31;
@@ -43,13 +34,11 @@
       margin-bottom: 16px;
       letter-spacing: 1px;
     }
-
     p {
       line-height: 1.8;
       font-size: 17px;
       margin: 12px 0;
     }
-
     .hint {
       display: inline-block;
       margin-top: 20px;
@@ -60,7 +49,6 @@
       border-radius: 50px;
       font-size: 15px;
     }
-
     df-messenger {
       --df-messenger-bot-message: #fff3e0;
       --df-messenger-button-titlebar-color: #c84b31;
@@ -85,8 +73,22 @@
     agent-id="928765d8-240e-4d2f-8d37-2a52b4dcc5ea"
     language-code="zh-tw">
   </df-messenger>
-</body>
-</html>
 
+  <script>
+    // 多張精選料理照片網址，可自由替換成你自己的菜餚照片
+    const dishImages = [
+      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80', // 豐盛料理拼盤
+      'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1920&q=80', // 清爽健康料理
+      'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1920&q=80', // 炙燒烤肉料理
+      'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1920&q=80'  // 手作烘焙料理
+    ];
+
+    let currentIndex = 0;
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % dishImages.length;
+      document.body.style.backgroundImage =
+        `linear-gradient(rgba(253, 248, 245, 0.72), rgba(253, 248, 245, 0.78)), url('${dishImages[currentIndex]}')`;
+    }, 5000);
+  </script>
 </body>
 </html>
