@@ -9,27 +9,36 @@
       margin: 0;
       padding: 20px;
       font-family: system-ui, -apple-system, 'Microsoft JhengHei', sans-serif;
-      background-color: #fdf8f5; /* 溫暖的米白色背景 */
-      color: #4a3b32; /* 深咖啡色文字，比純黑更柔和 */
+      color: #4a3b32;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 85vh;
+
+      /* 背景圖片 + 暖米白色半透明遮罩，確保文字清晰 */
+      background-image: 
+        linear-gradient(rgba(253, 248, 245, 0.82), rgba(253, 248, 245, 0.88)),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
 
     main {
       max-width: 640px;
       width: 100%;
-      background-color: #ffffff;
+      /* 卡片改為微透明玻璃質感，讓背景隱約透出 */
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
       padding: 48px 36px;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(74, 59, 50, 0.08);
+      box-shadow: 0 12px 36px rgba(74, 59, 50, 0.15);
       text-align: center;
     }
 
     h1 {
       font-size: clamp(26px, 5vw, 38px);
-      color: #c84b31; /* 暖紅橘主標題 */
+      color: #c84b31;
       margin-top: 0;
       margin-bottom: 16px;
       letter-spacing: 1px;
@@ -52,7 +61,6 @@
       font-size: 15px;
     }
 
-    /* Dialogflow 聊天機器人配色（搭配暖橘色系） */
     df-messenger {
       --df-messenger-bot-message: #fff3e0;
       --df-messenger-button-titlebar-color: #c84b31;
@@ -64,7 +72,6 @@
   </style>
 </head>
 <body>
-
   <main>
     <h1>🍳 小當家老師廚藝教室</h1>
     <p>歡迎來到小當家老師的廚藝教室！<br>無論是食譜詢問、食材替換還是課程報名，隨時都能發問。</p>
@@ -78,6 +85,8 @@
     agent-id="928765d8-240e-4d2f-8d37-2a52b4dcc5ea"
     language-code="zh-tw">
   </df-messenger>
+</body>
+</html>
 
 </body>
 </html>
